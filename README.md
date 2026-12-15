@@ -34,7 +34,15 @@ YouTube Shorts・TikTok・Instagram Reels の3大ショート動画をハンズ�
 
 ---
 
-## 関連ドキュメント
+## 関連ドキュメント・ストア提出素材
+- ストア提出用ZIP：`dist/shortflow-v1.0.0.zip`
+- スクリーンショット（1280×800）：
+  - `store-assets/screenshot-1-overview-1280x800.png`
+  - `store-assets/screenshot-2-handsfree-hud-1280x800.png`
+  - `store-assets/screenshot-3-smart-privacy-1280x800.png`
+- プロモタイル：
+  - `store-assets/promo-small-440x280.png`（小プロモタイル 440×280）
+  - `store-assets/promo-marquee-1400x560.png`（マーキー 1400×560）
 - プライバシーポリシー（日英）：[docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)
 - ストア申請文・審査回答メモ：[docs/STORE_LISTING.md](docs/STORE_LISTING.md)
 - Pro版（有料化）機能ロードマップ：[docs/PRO_ROADMAP.md](docs/PRO_ROADMAP.md)
