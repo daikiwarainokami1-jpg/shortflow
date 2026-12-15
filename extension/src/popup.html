@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortFlow</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon48.png" alt="ShortFlow" class="brand-icon" />
+          <div>
+            <h1 class="brand-title">ShortFlow</h1>
+            <p class="brand-sub" data-i18n="popupSubtitle">Hands-free Shorts &amp; TikTok</p>
+          </div>
+        </div>
+        <label class="switch master-switch" aria-label="Toggle auto-scroll">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="card" id="settingsBody">
+        <h2 class="section-title" data-i18n="sectionPlatforms">Platforms</h2>
+        <div class="platform-grid">
+          <label class="pill-toggle">
+            <input type="checkbox" id="enableYouTube" />
+            <span class="pill-content">
+              <span class="dot yt"></span>
+              <span>YouTube Shorts</span>
+            </span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="enableTikTok" />
+            <span class="pill-content">
+              <span class="dot tt"></span>
+              <span>TikTok</span>
+            </span>
+          </label>
+        </div>
+
+        <h2 class="section-title" data-i18n="sectionMode">Scroll Timing</h2>
+        <div class="segmented" role="radiogroup">
+          <label class="seg-option">
+            <input type="radio" name="mode" value="loop" id="modeLoop" />
+            <span data-i18n="modeLoop">After Video Ends</span>
+          </label>
+          <label class="seg-option">
+            <input type="radio" name="mode" value="timer" id="modeTimer" />
+            <span data-i18n="modeTimer">Fixed Seconds</span>
+          </label>
+        </div>
+
+        <div class="row" id="loopRow">
+          <label for="loopCount" class="row-label" data-i18n="labelLoopCount">Plays before next</label>
+          <select id="loopCount" class="select">
+            <option value="1" data-i18n="loop1">1 play</option>
+            <option value="2" data-i18n="loop2">2 loops</option>
+            <option value="3" data-i18n="loop3">3 loops</option>
+            <option value="4" data-i18n="loop4">4 loops</option>
+            <option value="5" data-i18n="loop5">5 loops</option>
+          </select>
+        </div>
+
+        <div class="row hidden" id="timerRow">
+          <label for="skipSeconds" class="row-label" data-i18n="labelSkipSeconds">Skip after (sec)</label>
+          <div class="number-group">
+            <input type="number" id="skipSeconds" min="5" max="120" step="1" class="input-num" />
+            <span class="unit" data-i18n="unitSec">sec</span>
+          </div>
+        </div>
+
+        <h2 class="section-title" data-i18n="sectionSmart">Smart Controls</h2>
+        <div class="row">
+          <label for="pauseOnComments" class="row-label" data-i18n="labelPauseComments">
+            Pause while reading comments
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="pauseOnComments" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <label for="showHud" class="row-label" data-i18n="labelShowHud">
+            Show floating ON/OFF button
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="showHud" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <h2 class="section-title" data-i18n="sectionLimit">Watch Limit Timer</h2>
+        <div class="row">
+          <label for="limitMinutes" class="row-label" data-i18n="labelLimit">Auto-stop after</label>
+          <select id="limitMinutes" class="select">
+            <option value="0" data-i18n="limitOff">Off</option>
+            <option value="10" data-i18n="limit10">10 min</option>
+            <option value="15" data-i18n="limit15">15 min</option>
+            <option value="30" data-i18n="limit30">30 min</option>
+            <option value="60" data-i18n="limit60">60 min</option>
+          </select>
+        </div>
+
+        <div class="timer-status hidden" id="timerStatus">
+          <span data-i18n="labelRemaining">Remaining</span>
+          <strong id="remainingValue">00:00</strong>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span data-i18n="shortcutHint">Shortcut: Alt + S to toggle</span>
+        <span class="version">v1.0.0</span>
+      </footer>
+    </main>
+
+    <script src="shared/defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

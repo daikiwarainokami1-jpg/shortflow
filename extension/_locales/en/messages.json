@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "ShortFlow - Auto Scroll for YouTube Shorts & TikTok"
+  },
+  "extDescription": {
+    "message": "Hands-free auto scroll for YouTube Shorts and TikTok with smart comment pause, loop control, and watch-time limit timer."
+  },
+  "popupSubtitle": {
+    "message": "Hands-free Shorts & TikTok"
+  },
+  "sectionPlatforms": {
+    "message": "Platforms"
+  },
+  "sectionMode": {
+    "message": "Scroll Timing"
+  },
+  "modeLoop": {
+    "message": "After Video Ends"
+  },
+  "modeTimer": {
+    "message": "Fixed Seconds"
+  },
+  "labelLoopCount": {
+    "message": "Plays before next"
+  },
+  "loop1": {
+    "message": "1 play"
+  },
+  "loop2": {
+    "message": "2 loops"
+  },
+  "loop3": {
+    "message": "3 loops"
+  },
+  "loop4": {
+    "message": "4 loops"
+  },
+  "loop5": {
+    "message": "5 loops"
+  },
+  "labelSkipSeconds": {
+    "message": "Skip after"
+  },
+  "unitSec": {
+    "message": "sec"
+  },
+  "sectionSmart": {
+    "message": "Smart Controls"
+  },
+  "labelPauseComments": {
+    "message": "Pause while reading comments"
+  },
+  "labelShowHud": {
+    "message": "Show floating ON/OFF button"
+  },
+  "sectionLimit": {
+    "message": "Watch Limit Timer"
+  },
+  "labelLimit": {
+    "message": "Auto-stop after"
+  },
+  "limitOff": {
+    "message": "Off"
+  },
+  "limit10": {
+    "message": "10 min"
+  },
+  "limit15": {
+    "message": "15 min"
+  },
+  "limit30": {
+    "message": "30 min"
+  },
+  "limit60": {
+    "message": "60 min"
+  },
+  "labelRemaining": {
+    "message": "Time remaining"
+  },
+  "shortcutHint": {
+    "message": "Shortcut: Alt + S to toggle"
+  },
+  "hudTooltip": {
+    "message": "Click to toggle ShortFlow Auto-scroll (Alt+S)"
+  },
+  "hudOn": {
+    "message": "Auto: ON"
+  },
+  "hudOff": {
+    "message": "Auto: OFF"
+  },
+  "hudPaused": {
+    "message": "Auto: Paused"
+  },
+  "toastEnabled": {
+    "message": "ShortFlow: Auto-scroll ON"
+  },
+  "toastDisabled": {
+    "message": "ShortFlow: Auto-scroll OFF"
+  },
+  "toastLimitReached": {
+    "message": "ShortFlow: Watch limit reached. Auto-scroll stopped."
+  }
+}

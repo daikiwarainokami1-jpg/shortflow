@@ -1,0 +1,104 @@
+{
+  "extName": {
+    "message": "ShortFlow - YouTube Shorts & TikTok 自動スクロール"
+  },
+  "extDescription": {
+    "message": "YouTubeショートとTikTokをハンズフリーで自動スクロール。コメント閲覧中の一時停止、ループ回数設定、見過ぎ防止タイマー付き。"
+  },
+  "popupSubtitle": {
+    "message": "ショート動画をハンズフリー視聴"
+  },
+  "sectionPlatforms": {
+    "message": "対応サイト"
+  },
+  "sectionMode": {
+    "message": "次へ送るタイミング"
+  },
+  "modeLoop": {
+    "message": "動画終了後"
+  },
+  "modeTimer": {
+    "message": "指定秒数で送る"
+  },
+  "labelLoopCount": {
+    "message": "再生回数"
+  },
+  "loop1": {
+    "message": "1回見たら次へ"
+  },
+  "loop2": {
+    "message": "2回ループで次へ"
+  },
+  "loop3": {
+    "message": "3回ループで次へ"
+  },
+  "loop4": {
+    "message": "4回ループで次へ"
+  },
+  "loop5": {
+    "message": "5回ループで次へ"
+  },
+  "labelSkipSeconds": {
+    "message": "自動スキップ秒数"
+  },
+  "unitSec": {
+    "message": "秒"
+  },
+  "sectionSmart": {
+    "message": "スマート制御"
+  },
+  "labelPauseComments": {
+    "message": "コメント閲覧中は自動停止"
+  },
+  "labelShowHud": {
+    "message": "画面右下にON/OFFボタン表示"
+  },
+  "sectionLimit": {
+    "message": "見過ぎ防止タイマー"
+  },
+  "labelLimit": {
+    "message": "自動停止までの時間"
+  },
+  "limitOff": {
+    "message": "オフ"
+  },
+  "limit10": {
+    "message": "10分"
+  },
+  "limit15": {
+    "message": "15分"
+  },
+  "limit30": {
+    "message": "30分"
+  },
+  "limit60": {
+    "message": "60分"
+  },
+  "labelRemaining": {
+    "message": "残り時間"
+  },
+  "shortcutHint": {
+    "message": "ショートカット: Alt + S で切替"
+  },
+  "hudTooltip": {
+    "message": "クリックでShortFlowの自動スクロールを切替 (Alt+S)"
+  },
+  "hudOn": {
+    "message": "自動送り: ON"
+  },
+  "hudOff": {
+    "message": "自動送り: OFF"
+  },
+  "hudPaused": {
+    "message": "自動送り: 一時停止"
+  },
+  "toastEnabled": {
+    "message": "ShortFlow: 自動スクロール ON"
+  },
+  "toastDisabled": {
+    "message": "ShortFlow: 自動スクロール OFF"
+  },
+  "toastLimitReached": {
+    "message": "ShortFlow: 設定時間になったため自動スクロールを停止しました"
+  }
+}
