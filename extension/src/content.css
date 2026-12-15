@@ -56,12 +56,17 @@
   background: #64748b;
 }
 
+#sf-hud .sf-speed,
 #sf-hud .sf-timer {
   padding-left: 6px;
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   font-variant-numeric: tabular-nums;
   color: #cbd5e1;
   display: none;
+}
+
+#sf-hud .sf-speed {
+  color: #6ee7b7;
 }
 
 #sf-toast {

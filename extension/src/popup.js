@@ -8,6 +8,8 @@
     settingsBody: document.getElementById('settingsBody'),
     enableYouTube: document.getElementById('enableYouTube'),
     enableTikTok: document.getElementById('enableTikTok'),
+    enableReels: document.getElementById('enableReels'),
+    speedButtons: Array.from(document.querySelectorAll('.speed-btn')),
     modeLoop: document.getElementById('modeLoop'),
     modeTimer: document.getElementById('modeTimer'),
     loopRow: document.getElementById('loopRow'),
@@ -50,6 +52,14 @@
     els.settingsBody.classList.toggle('is-disabled', !currentSettings.enabled);
     els.enableYouTube.checked = currentSettings.enableYouTube;
     els.enableTikTok.checked = currentSettings.enableTikTok;
+    els.enableReels.checked = currentSettings.enableReels;
+
+    els.speedButtons.forEach((btn) => {
+      const rate = Number(btn.dataset.rate);
+      const isActive = Math.abs(rate - currentSettings.playbackRate) < 0.01;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
 
     els.modeLoop.checked = currentSettings.mode === 'loop';
     els.modeTimer.checked = currentSettings.mode === 'timer';
@@ -91,6 +101,16 @@
 
     els.enableTikTok.addEventListener('change', () => {
       savePatch({ enableTikTok: els.enableTikTok.checked });
+    });
+
+    els.enableReels.addEventListener('change', () => {
+      savePatch({ enableReels: els.enableReels.checked });
+    });
+
+    els.speedButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        savePatch({ playbackRate: Number(btn.dataset.rate) });
+      });
     });
 
     els.modeLoop.addEventListener('change', () => {

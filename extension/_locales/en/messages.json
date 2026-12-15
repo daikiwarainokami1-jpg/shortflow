@@ -1,15 +1,18 @@
 {
   "extName": {
-    "message": "ShortFlow - Auto Scroll for YouTube Shorts & TikTok"
+    "message": "ShortFlow - Auto Scroll for Shorts, TikTok & Reels"
   },
   "extDescription": {
-    "message": "Hands-free auto scroll for YouTube Shorts and TikTok with smart comment pause, loop control, and watch-time limit timer."
+    "message": "Hands-free auto scroll & playback speed lock for YouTube Shorts, TikTok, and Instagram Reels with smart comment pause and watch timer."
   },
   "popupSubtitle": {
-    "message": "Hands-free Shorts & TikTok"
+    "message": "Shorts, TikTok & Reels"
   },
   "sectionPlatforms": {
     "message": "Platforms"
+  },
+  "sectionSpeed": {
+    "message": "Playback Speed"
   },
   "sectionMode": {
     "message": "Scroll Timing"

@@ -1,43 +1,40 @@
-# ShortFlow — Auto Scroll for YouTube Shorts & TikTok
+# ShortFlow — Auto Scroll for Shorts, TikTok & Reels
 
-YouTube Shorts と TikTok の縦スクロールを自動化する、軽量・プライバシー重視の Chrome 拡張機能（Manifest V3）です。
+YouTube Shorts・TikTok・Instagram Reels の3大ショート動画をハンズフリーで自動スクロール＆倍速固定できる、軽量・プライバシー重視の Chrome 拡張機能（Manifest V3）です。
 
-## 主な機能
-- **YouTube Shorts / TikTok 両対応**（サイトごとに ON / OFF 切替可能）
+## 主な機能（v1.0 無料版）
+- **3大ショート動画 全対応**：YouTube Shorts / TikTok / Instagram Reels（サイトごとに ON / OFF 切替可能）
+- **再生速度の固定**：`0.75x` / `1x` / `1.25x` / `1.5x` / `1.75x` / `2x` をワンクリックで固定（次の動画に切り替わっても維持）
 - **2つの送りモード**
-  - **動画終了後モード**：1回再生〜5回ループ後に自動で次の動画へ（最終ループ時は末尾直前で送ることで頭出しノイズを軽減）
+  - **動画終了後モード**：1回再生〜5回ループ後に自動で次の動画へ（倍速時でも取りこぼさない動的マージン付き）
   - **指定秒数モード**：5〜120秒で自動スキップ（一時停止中はカウント停止）
 - **スマート一時停止**
-  - コメント欄を開いている間やテキスト入力中は自動で一時停止
-  - 動画を一時停止している間は勝手に次へ進まない
+  - コメント欄閲覧中・テキスト入力中・動画一時停止中は自動でストップ
 - **見過ぎ防止タイマー**：10 / 15 / 30 / 60分で自動停止＆動画を一時停止
-- **画面右下のミニボタン（HUD）＆ショートカット（`Alt + S`）**：ワンクリック・1キーで即 ON / OFF
+- **画面右下のミニボタン（HUD）＆ショートカット（`Alt + S`）**：倍速・残り時間も表示
 - **日英バイリンガル対応**：Chrome の表示言語に合わせて自動切替
 
 ---
 
 ## 自分のPCの Chrome で試す手順（1分）
-1. `shortflow/extension` フォルダを自分のPCに保存します（または `dist/shortflow-v1.0.0.zip` を解凍します）。
+1. リポジトリから ZIP をダウンロードして解凍します（または `dist/shortflow-v1.0.0.zip` を解凍）。
 2. Chrome でアドレスバーに `chrome://extensions/` と入力して開きます。
 3. 右上の **「デベロッパー モード」** を ON にします。
 4. 左上の **「パッケージ化されていない拡張機能を読み込む」** をクリックし、`extension` フォルダを選択します。
-5. Chrome右上のパズルアイコンから **ShortFlow** をピン留めし、YouTube Shorts または TikTok を開いて動作を確認してください。
+5. YouTube Shorts / TikTok / Instagram Reels を開いて動作を確認してください。
 
 ---
 
-## 動作確認チェックリスト（3〜4時間目のテスト用）
-- [ ] YouTube トップページから Shorts を開いたときに自動スクロールが動くか
-- [ ] 1回再生後に次のショート動画へスムーズに進むか
-- [ ] コメント欄を開いている間、画面右下HUDが「一時停止」になり進まないか
-- [ ] TikTok のフィード（おすすめ）と動画詳細モーダルの両方で次へ進むか
-- [ ] `Alt + S` で ON / OFF が切り替わりトースト通知が出るか
+## 動作確認チェックリスト
+- [ ] YouTube Shorts / TikTok / Instagram Reels それぞれで動画終了後に次へ送られるか
+- [ ] 再生速度を `1.5x` や `2x` にしたとき、次の動画へ移っても速度が維持されるか
+- [ ] コメント欄を開いている間・文字入力中に自動で一時停止するか
+- [ ] `Alt + S` と画面右下ボタンで ON / OFF が切り替わるか
 - [ ] 見過ぎ防止タイマー設定時に残り時間がカウントダウンされるか
 
 ---
 
-## Chrome ウェブストア公開の最小手順
-1. [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) にGoogleアカウントでログインし、デベロッパー登録（初回のみ約5ドル）を行います。
-2. 「新しいアイテム」から `dist/shortflow-v1.0.0.zip` をアップロードします。
-3. ストア説明文・権限の理由などは `docs/STORE_LISTING.md` をコピペして入力します。
-4. プライバシーポリシーは `docs/PRIVACY_POLICY.md` を GitHub や note 等で公開し、そのURLを登録します。
-5. ポップアップ画面と YouTube Shorts / TikTok 動作画面のスクリーンショット（1280×800推奨）を3〜4枚登録して審査提出します。
+## 関連ドキュメント
+- プライバシーポリシー（日英）：[docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md)
+- ストア申請文・審査回答メモ：[docs/STORE_LISTING.md](docs/STORE_LISTING.md)
+- Pro版（有料化）機能ロードマップ：[docs/PRO_ROADMAP.md](docs/PRO_ROADMAP.md)

@@ -1,15 +1,18 @@
 {
   "extName": {
-    "message": "ShortFlow - YouTube Shorts & TikTok 自動スクロール"
+    "message": "ShortFlow - Shorts・TikTok・Reels 自動スクロール"
   },
   "extDescription": {
-    "message": "YouTubeショートとTikTokをハンズフリーで自動スクロール。コメント閲覧中の一時停止、ループ回数設定、見過ぎ防止タイマー付き。"
+    "message": "YouTubeショート・TikTok・Instagramリールをハンズフリー自動スクロール＆再生速度固定。コメント中一時停止・見過ぎタイマー付き。"
   },
   "popupSubtitle": {
-    "message": "ショート動画をハンズフリー視聴"
+    "message": "Shorts・TikTok・Reels 対応"
   },
   "sectionPlatforms": {
     "message": "対応サイト"
+  },
+  "sectionSpeed": {
+    "message": "再生速度（固定）"
   },
   "sectionMode": {
     "message": "次へ送るタイミング"

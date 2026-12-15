@@ -1,13 +1,17 @@
 (function (root) {
   'use strict';
 
+  const PLAYBACK_RATES = Object.freeze([0.75, 1, 1.25, 1.5, 1.75, 2]);
+
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
     enableYouTube: true,
     enableTikTok: true,
+    enableReels: true,
     mode: 'loop', // 'loop' | 'timer'
     loopCount: 1, // 1..5
     skipSeconds: 15, // 5..120
+    playbackRate: 1, // 0.75..2.0
     pauseOnComments: true,
     showHud: true,
     limitMinutes: 0, // 0 = off
@@ -18,6 +22,13 @@
     const num = Number(value);
     if (!Number.isFinite(num)) return fallback;
     return Math.min(max, Math.max(min, Math.round(num)));
+  }
+
+  function sanitizePlaybackRate(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num)) return DEFAULT_SETTINGS.playbackRate;
+    const clamped = Math.min(2.5, Math.max(0.5, Math.round(num * 100) / 100));
+    return clamped;
   }
 
   function sanitizeSettings(raw) {
@@ -33,9 +44,12 @@
         typeof src.enableYouTube === 'boolean' ? src.enableYouTube : DEFAULT_SETTINGS.enableYouTube,
       enableTikTok:
         typeof src.enableTikTok === 'boolean' ? src.enableTikTok : DEFAULT_SETTINGS.enableTikTok,
+      enableReels:
+        typeof src.enableReels === 'boolean' ? src.enableReels : DEFAULT_SETTINGS.enableReels,
       mode,
       loopCount: clampNumber(src.loopCount, 1, 5, DEFAULT_SETTINGS.loopCount),
       skipSeconds: clampNumber(src.skipSeconds, 5, 120, DEFAULT_SETTINGS.skipSeconds),
+      playbackRate: sanitizePlaybackRate(src.playbackRate),
       pauseOnComments:
         typeof src.pauseOnComments === 'boolean'
           ? src.pauseOnComments
@@ -48,12 +62,13 @@
 
   /**
    * Pure decision helper for loop / end detection.
-   * Returns { completedDelta, shouldTrigger } for a given playback sample.
+   * Scales tail margin by playbackRate so fast speeds (e.g. 2x) never miss a clip end.
    */
   function evaluatePlaybackProgress({
     mode,
     loopCount,
     skipSeconds,
+    playbackRate = 1,
     currentTime,
     lastTime,
     duration,
@@ -69,7 +84,6 @@
       };
     }
 
-    // Loop mode
     const validDuration = Number.isFinite(duration) && duration >= 1.5;
     if (!validDuration) {
       if (endedEvent) {
@@ -82,24 +96,26 @@
       return { completedDelta: 0, shouldTrigger: false };
     }
 
+    const rate = sanitizePlaybackRate(playbackRate);
+    const tailMargin = Math.min(0.65, Math.max(0.25, 0.25 * rate));
+    const wrapTailMargin = Math.min(1.4, Math.max(0.8, 0.7 * rate));
+
     let completedDelta = 0;
 
     if (endedEvent) {
       completedDelta = 1;
     } else {
       const wrappedAround =
-        lastTime >= duration - 0.8 &&
-        currentTime < Math.min(1.5, duration * 0.4) &&
+        lastTime >= duration - wrapTailMargin &&
+        currentTime < Math.min(1.5 * rate, duration * 0.45) &&
         lastTime - currentTime > 1.0;
 
-      // For the final required loop, trigger right before the tail replays
-      // so the viewer doesn't hear a split-second restart of the clip.
       const isFinalLoop = completedLoops + 1 >= loopCount;
       const reachedTailOnFinalLoop =
         isFinalLoop &&
         currentTime >= 1.0 &&
-        duration - currentTime <= 0.25 &&
-        lastTime < duration - 0.25;
+        duration - currentTime <= tailMargin &&
+        lastTime < duration - tailMargin;
 
       if (wrappedAround || reachedTailOnFinalLoop) {
         completedDelta = 1;
@@ -119,11 +135,19 @@
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
+  function formatPlaybackRate(rate) {
+    const safe = sanitizePlaybackRate(rate);
+    return `${safe}x`;
+  }
+
   const exported = {
+    PLAYBACK_RATES,
     DEFAULT_SETTINGS,
     sanitizeSettings,
+    sanitizePlaybackRate,
     evaluatePlaybackProgress,
-    formatRemainingTime
+    formatRemainingTime,
+    formatPlaybackRate
   };
 
   root.ShortFlowDefaults = exported;

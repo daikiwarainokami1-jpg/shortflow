@@ -13,7 +13,7 @@
           <img src="../icons/icon48.png" alt="ShortFlow" class="brand-icon" />
           <div>
             <h1 class="brand-title">ShortFlow</h1>
-            <p class="brand-sub" data-i18n="popupSubtitle">Hands-free Shorts &amp; TikTok</p>
+            <p class="brand-sub" data-i18n="popupSubtitle">Shorts, TikTok &amp; Reels</p>
           </div>
         </div>
         <label class="switch master-switch" aria-label="Toggle auto-scroll">
@@ -29,7 +29,7 @@
             <input type="checkbox" id="enableYouTube" />
             <span class="pill-content">
               <span class="dot yt"></span>
-              <span>YouTube Shorts</span>
+              <span>Shorts</span>
             </span>
           </label>
           <label class="pill-toggle">
@@ -39,6 +39,23 @@
               <span>TikTok</span>
             </span>
           </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="enableReels" />
+            <span class="pill-content">
+              <span class="dot ig"></span>
+              <span>Reels</span>
+            </span>
+          </label>
+        </div>
+
+        <h2 class="section-title" data-i18n="sectionSpeed">Playback Speed</h2>
+        <div class="speed-grid" id="speedGrid" role="radiogroup" aria-label="Playback speed">
+          <button type="button" class="speed-btn" data-rate="0.75">0.75x</button>
+          <button type="button" class="speed-btn" data-rate="1">1x</button>
+          <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+          <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+          <button type="button" class="speed-btn" data-rate="1.75">1.75x</button>
+          <button type="button" class="speed-btn" data-rate="2">2x</button>
         </div>
 
         <h2 class="section-title" data-i18n="sectionMode">Scroll Timing</h2>
@@ -65,7 +82,7 @@
         </div>
 
         <div class="row hidden" id="timerRow">
-          <label for="skipSeconds" class="row-label" data-i18n="labelSkipSeconds">Skip after (sec)</label>
+          <label for="skipSeconds" class="row-label" data-i18n="labelSkipSeconds">Skip after</label>
           <div class="number-group">
             <input type="number" id="skipSeconds" min="5" max="120" step="1" class="input-num" />
             <span class="unit" data-i18n="unitSec">sec</span>
@@ -106,7 +123,7 @@
         </div>
 
         <div class="timer-status hidden" id="timerStatus">
-          <span data-i18n="labelRemaining">Remaining</span>
+          <span data-i18n="labelRemaining">Time remaining</span>
           <strong id="remainingValue">00:00</strong>
         </div>
       </section>

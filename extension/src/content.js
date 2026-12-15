@@ -5,7 +5,8 @@
     DEFAULT_SETTINGS,
     sanitizeSettings,
     evaluatePlaybackProgress,
-    formatRemainingTime
+    formatRemainingTime,
+    formatPlaybackRate
   } = globalThis.ShortFlowDefaults;
 
   const POLL_INTERVAL_MS = 200;
@@ -23,7 +24,7 @@
   let lastUrl = location.href;
   let hudEl = null;
   let toastTimeout = null;
-  let pointerOverTikTokComments = false;
+  let pointerOverComments = false;
 
   function t(key, fallback) {
     try {
@@ -38,6 +39,7 @@
     const host = location.hostname;
     if (host.includes('youtube.com')) return 'youtube';
     if (host.includes('tiktok.com')) return 'tiktok';
+    if (host.includes('instagram.com')) return 'instagram';
     return null;
   }
 
@@ -45,8 +47,13 @@
     if (platform === 'youtube') {
       return location.pathname.startsWith('/shorts/');
     }
+    if (platform === 'instagram') {
+      return (
+        location.pathname.startsWith('/reels') ||
+        location.pathname.startsWith('/reel/')
+      );
+    }
     if (platform === 'tiktok') {
-      // TikTok feed (/), /foryou, /following, /@user/video/..., /explore
       return Boolean(findActiveVideo('tiktok'));
     }
     return false;
@@ -56,6 +63,7 @@
     if (!settings.enabled) return false;
     if (platform === 'youtube') return settings.enableYouTube;
     if (platform === 'tiktok') return settings.enableTikTok;
+    if (platform === 'instagram') return settings.enableReels;
     return false;
   }
 
@@ -123,13 +131,23 @@
       if (commentBtn) return true;
     }
 
-    if (platform === 'tiktok') {
-      // On TikTok desktop modal view, comments are always visible beside the video,
-      // so pause only when the user is actively hovering/interacting with comments.
-      if (pointerOverTikTokComments) return true;
+    if (platform === 'tiktok' || platform === 'instagram') {
+      if (pointerOverComments) return true;
     }
 
     return false;
+  }
+
+  function applyPlaybackRate(video, enabledForSite) {
+    if (!video) return;
+    const targetRate = enabledForSite ? settings.playbackRate : 1;
+    if (Math.abs((video.playbackRate || 1) - targetRate) > 0.01) {
+      try {
+        video.playbackRate = targetRate;
+      } catch {
+        // Ignore if browser rejects playbackRate before metadata loads
+      }
+    }
   }
 
   function resetVideoTracking(video) {
@@ -141,15 +159,23 @@
     hasScrolledCurrentVideo = false;
   }
 
-  function attachEndedListener(video) {
+  function attachVideoListeners(video) {
     if (!video || video.dataset.sfBound === '1') return;
     video.dataset.sfBound = '1';
+
     video.addEventListener('ended', () => {
       if (video !== activeVideo) return;
       const platform = getPlatform();
       if (!platform || !isPlatformEnabled(platform)) return;
       if (isTextInputFocused() || isCommentPanelBusy(platform)) return;
       handleEvaluation(platform, true);
+    });
+
+    video.addEventListener('play', () => {
+      if (video !== activeVideo) return;
+      const platform = getPlatform();
+      if (!platform) return;
+      applyPlaybackRate(video, isPlatformEnabled(platform));
     });
   }
 
@@ -165,6 +191,37 @@
     const el = target || document.activeElement || document.body;
     el.dispatchEvent(new KeyboardEvent('keydown', eventInit));
     el.dispatchEvent(new KeyboardEvent('keyup', eventInit));
+  }
+
+  function findScrollableAncestor(el) {
+    let cur = el ? el.parentElement : null;
+    while (cur && cur !== document.body) {
+      const style = getComputedStyle(cur);
+      const overflowY = style.overflowY;
+      if (
+        (overflowY === 'auto' || overflowY === 'scroll') &&
+        cur.scrollHeight > cur.clientHeight + 80
+      ) {
+        return cur;
+      }
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  function scrollToNextVideoFallback(beforeVideo) {
+    const videos = Array.from(document.querySelectorAll('video'));
+    const idx = videos.indexOf(beforeVideo);
+    if (idx >= 0 && videos[idx + 1]) {
+      videos[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const scroller = findScrollableAncestor(beforeVideo);
+    if (scroller) {
+      scroller.scrollBy({ top: scroller.clientHeight * 0.9, behavior: 'smooth' });
+    } else {
+      window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+    }
   }
 
   function scrollToNext(platform) {
@@ -205,19 +262,41 @@
         return;
       }
 
-      // TikTok desktop feed responds natively to ArrowDown
       const beforeVideo = activeVideo;
       dispatchArrowDown(document.body);
 
-      // Fallback: if ArrowDown didn't move to another video, scroll to next video container
       setTimeout(() => {
         if (activeVideo && activeVideo === beforeVideo) {
-          const videos = Array.from(document.querySelectorAll('video'));
-          const idx = videos.indexOf(beforeVideo);
-          if (idx >= 0 && videos[idx + 1]) {
-            videos[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          scrollToNextVideoFallback(beforeVideo);
+        }
+      }, 350);
+      return;
+    }
+
+    if (platform === 'instagram') {
+      const nextBtn =
+        document.querySelector('button[aria-label*="Next" i]') ||
+        document.querySelector('button[aria-label*="次"]');
+
+      const beforeVideo = activeVideo;
+
+      // In Reels feed, vertical scroll or ArrowDown advances to the next Reel;
+      // check next video element first so carousel arrows inside a single post aren't clicked by mistake.
+      const videos = Array.from(document.querySelectorAll('video'));
+      const idx = videos.indexOf(beforeVideo);
+      if (idx >= 0 && videos[idx + 1]) {
+        videos[idx + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      dispatchArrowDown(document.body);
+
+      setTimeout(() => {
+        if (activeVideo && activeVideo === beforeVideo) {
+          if (nextBtn && !nextBtn.disabled) {
+            nextBtn.click();
           } else {
-            window.scrollBy({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+            scrollToNextVideoFallback(beforeVideo);
           }
         }
       }, 350);
@@ -231,6 +310,7 @@
       mode: settings.mode,
       loopCount: settings.loopCount,
       skipSeconds: settings.skipSeconds,
+      playbackRate: settings.playbackRate,
       currentTime: activeVideo.currentTime || 0,
       lastTime,
       duration: activeVideo.duration,
@@ -266,9 +346,11 @@
   async function toggleEnabled() {
     const nextEnabled = !settings.enabled;
     const patch = { enabled: nextEnabled };
-    // Restart timer if user turns auto-scroll back on with a limit configured
     if (nextEnabled && settings.limitMinutes > 0 && settings.limitEndTime <= Date.now()) {
       patch.limitEndTime = Date.now() + settings.limitMinutes * 60 * 1000;
+    }
+    if (!nextEnabled) {
+      patch.limitEndTime = 0;
     }
     await chrome.storage.sync.set(patch);
     showToast(
@@ -285,7 +367,10 @@
     hudEl.type = 'button';
     hudEl.title = t('hudTooltip', 'Click to toggle ShortFlow Auto-scroll (Alt+S)');
     hudEl.innerHTML =
-      '<span class="sf-dot"></span><span class="sf-label">ShortFlow</span><span class="sf-timer"></span>';
+      '<span class="sf-dot"></span>' +
+      '<span class="sf-label">ShortFlow</span>' +
+      '<span class="sf-speed"></span>' +
+      '<span class="sf-timer"></span>';
     hudEl.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -318,6 +403,17 @@
         labelEl.textContent = t('hudPaused', 'Auto: Paused');
       } else {
         labelEl.textContent = t('hudOn', 'Auto: ON');
+      }
+    }
+
+    const speedEl = el.querySelector('.sf-speed');
+    if (speedEl) {
+      if (active && Math.abs(settings.playbackRate - 1) > 0.01) {
+        speedEl.textContent = formatPlaybackRate(settings.playbackRate);
+        speedEl.style.display = 'inline';
+      } else {
+        speedEl.textContent = '';
+        speedEl.style.display = 'none';
       }
     }
 
@@ -360,16 +456,19 @@
     updateHud(platform, supported);
 
     if (!supported) {
-      if (activeVideo) resetVideoTracking(null);
+      if (activeVideo) {
+        applyPlaybackRate(activeVideo, false);
+        resetVideoTracking(null);
+      }
       return;
     }
 
     if (await checkWatchLimit(now)) {
+      applyPlaybackRate(activeVideo, false);
       updateHud(platform, supported);
       return;
     }
 
-    // URL changed in SPA
     if (location.href !== lastUrl) {
       lastUrl = location.href;
       resetVideoTracking(null);
@@ -382,10 +481,13 @@
 
     if (candidate !== activeVideo || candidateKey !== activeVideoKey) {
       resetVideoTracking(candidate);
-      attachEndedListener(candidate);
+      attachVideoListeners(candidate);
     }
 
-    if (!activeVideo || !isPlatformEnabled(platform)) {
+    const enabledForSite = isPlatformEnabled(platform);
+    applyPlaybackRate(activeVideo, enabledForSite);
+
+    if (!activeVideo || !enabledForSite) {
       return;
     }
 
@@ -399,21 +501,33 @@
     lastTime = activeVideo.currentTime || 0;
   }
 
-  // Track whether cursor is inside TikTok comments column
+  // Track whether cursor is inside TikTok or Instagram comments area
   document.addEventListener(
     'mousemove',
     (e) => {
-      if (getPlatform() !== 'tiktok') return;
-      const target = e.target;
-      if (!(target instanceof Element)) {
-        pointerOverTikTokComments = false;
+      const platform = getPlatform();
+      if (platform !== 'tiktok' && platform !== 'instagram') {
+        pointerOverComments = false;
         return;
       }
-      pointerOverTikTokComments = Boolean(
-        target.closest(
-          '[data-e2e="comment-list"], [class*="DivCommentListContainer"], [class*="CommentContainer"]'
-        )
-      );
+      const target = e.target;
+      if (!(target instanceof Element)) {
+        pointerOverComments = false;
+        return;
+      }
+      if (platform === 'tiktok') {
+        pointerOverComments = Boolean(
+          target.closest(
+            '[data-e2e="comment-list"], [class*="DivCommentListContainer"], [class*="CommentContainer"]'
+          )
+        );
+      } else {
+        pointerOverComments = Boolean(
+          target.closest(
+            '[role="dialog"] ul, [aria-label*="Comments" i], [aria-label*="コメント"]'
+          )
+        );
+      }
     },
     { passive: true }
   );
@@ -429,7 +543,6 @@
     }
   });
 
-  // Load initial settings and watch changes
   chrome.storage.sync.get(DEFAULT_SETTINGS).then((stored) => {
     settings = sanitizeSettings({ ...DEFAULT_SETTINGS, ...stored });
   });
@@ -441,6 +554,10 @@
       next[k] = v.newValue;
     }
     settings = sanitizeSettings(next);
+    if (activeVideo) {
+      const platform = getPlatform();
+      applyPlaybackRate(activeVideo, Boolean(platform && isPlatformEnabled(platform)));
+    }
   });
 
   setInterval(tick, POLL_INTERVAL_MS);

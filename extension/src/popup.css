@@ -93,8 +93,8 @@ body {
 
 .platform-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
 }
 
 .pill-toggle {
@@ -112,8 +112,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 10px;
+  gap: 5px;
+  padding: 7px 6px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -133,6 +133,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .dot.yt {
@@ -141,6 +142,41 @@ body {
 
 .dot.tt {
   background: #22d3ee;
+}
+
+.dot.ig {
+  background: #f472b6;
+}
+
+.speed-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.speed-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 6px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speed-btn:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.speed-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #052e16;
 }
 
 .segmented {
