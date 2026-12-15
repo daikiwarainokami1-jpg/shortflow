@@ -163,6 +163,18 @@ test('manifest.json includes all 3 platforms and matching locale keys', () => {
   const ja = JSON.parse(fs.readFileSync(path.join(extDir, '_locales/ja/messages.json'), 'utf8'));
   assert.deepEqual(Object.keys(en).sort(), Object.keys(ja).sort());
 
+  // Enforce Chrome Web Store metadata length limits (name <= 75, description <= 132)
+  for (const [lang, loc] of [['en', en], ['ja', ja]]) {
+    assert.ok(
+      loc.extName.message.length <= 75,
+      `${lang} extName too long: ${loc.extName.message.length}`
+    );
+    assert.ok(
+      loc.extDescription.message.length <= 132,
+      `${lang} extDescription too long: ${loc.extDescription.message.length}`
+    );
+  }
+
   const html = fs.readFileSync(path.join(extDir, 'src/popup.html'), 'utf8');
   const keys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
   for (const k of keys) {

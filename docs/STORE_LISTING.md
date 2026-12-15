@@ -6,7 +6,7 @@
 ShortFlow - Auto Scroll for Shorts, TikTok & Reels
 
 **Summary (max 132 chars):**
-Hands-free auto scroll & playback speed lock for YouTube Shorts, TikTok, and Instagram Reels with smart comment pause and watch timer.
+Hands-free auto scroll & speed lock for YouTube Shorts, TikTok, and Instagram Reels with smart comment pause and timer.
 
 **Detailed Description:**
 Tired of endlessly swiping or clicking through YouTube Shorts, TikTok, and Instagram Reels on your computer?
